@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h4>Your Payslips</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Month</th>
+            <th>Year</th>
+            <th>Net Pay</th>
+            <th>Status</th>
+            <th>Download</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for payslip in payslips %}
+        <tr>
+            <td>{{ payslip.month }}</td>
+            <td>{{ payslip.year }}</td>
+            <td>{{ payslip.net_pay }}</td>
+            <td>{{ payslip.status }}</td>
+            <td>
+                {% if payslip.status == 'DRAFT' or not payslip.pdf %}
+                <button class="btn btn-sm btn-secondary" disabled>Download</button>
+                {% else %}
+                <a href="{% url 'payroll_app:download_payslip' payslip.id %}" class="btn btn-sm btn-primary">Download</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No payslips found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

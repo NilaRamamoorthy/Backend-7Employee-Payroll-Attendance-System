@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Payslips generated for {{ month }}/{{ year }}</h4>
+<ul>
+  {% for p in created %}
+    <li>{{ p.employee }} — {{ p.net_pay }} — <a href="{% url 'payroll_app:download_payslip' p.id %}">Download</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

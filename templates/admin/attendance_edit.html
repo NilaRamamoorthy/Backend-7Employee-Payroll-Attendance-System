@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Edit Attendance</h4>
+<form method="post">{% csrf_token %}
+  <label>Status</label>
+  <select name="status" class="form-control">
+    <option value="P" {% if attendance.status == 'P' %}selected{% endif %}>Present</option>
+    <option value="A" {% if attendance.status == 'A' %}selected{% endif %}>Absent</option>
+    <option value="L" {% if attendance.status == 'L' %}selected{% endif %}>On Leave</option>
+  </select>
+  <br>
+  <button class="btn btn-primary">Save</button>
+</form>
+{% endblock %}

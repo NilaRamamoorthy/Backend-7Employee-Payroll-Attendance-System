@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Generate Payslips (Manual)</h4>
+<form method="post">{% csrf_token %}
+  Year: <input type="number" name="year" value="{{ now.year }}" required>
+  Month: <input type="number" name="month" value="{{ now.month }}" required>
+  <br><br>
+  <button class="btn btn-primary" type="submit">Generate (save as DRAFT)</button>
+  <button class="btn btn-secondary" type="submit" name="export_excel" value="1">Generate & Export Excel</button>
+</form>
+{% endblock %}

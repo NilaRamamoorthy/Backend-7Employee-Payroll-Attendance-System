@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Mark Attendance</h4>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary">Submit</button>
+  <a class="btn btn-link" href="{% url 'payroll_app:employee_dashboard' %}">Back</a>
+</form>
+{% endblock %}

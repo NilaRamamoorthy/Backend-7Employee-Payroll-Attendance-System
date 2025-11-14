@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Pending Leave Requests</h4>
+
+<ul class="list-group">
+  {% for lr in requests %}
+    <li class="list-group-item d-flex justify-content-between align-items-center" id="leave-{{ lr.id }}">
+      <div>
+        {{ lr.employee.user.get_full_name }} : {{ lr.start_date }} → {{ lr.end_date }} — {{ lr.reason }}
+      </div>
+      <div class="leave-actions">
+        <form method="post" action="{% url 'payroll_app:admin_decide_leave' lr.id %}" style="display:inline;">
+          {% csrf_token %}
+          <button name="action" value="approve" class="btn btn-sm btn-success">Approve</button>
+          <button name="action" value="reject" class="btn btn-sm btn-danger">Reject</button>
+        </form>
+      </div>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No pending requests</li>
+  {% endfor %}
+</ul>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const forms = document.querySelectorAll('.leave-actions form');
+    forms.forEach(form => {
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const btn = event.submitter;
+        const action = btn.value;
+        const url = form.action;
+        const csrfToken = form.querySelector('[name=csrfmiddlewaretoken]').value;
+
+        fetch(url, {
+          method: 'POST',
+          headers: {
+            'X-CSRFToken': csrfToken,
+            'Accept': 'application/json',
+          },
+          body: new URLSearchParams({ 'action': action })
+        }).then(res => res.json()).then(data => {
+          // Replace buttons with status text
+          const li = document.getElementById(`leave-${data.id}`);
+          li.querySelector('.leave-actions').innerHTML = `<span class="badge ${data.status == 'APPROVED' ? 'bg-success' : 'bg-danger'}">${data.status}</span>`;
+        });
+      });
+    });
+  });
+</script>
+{% endblock %}

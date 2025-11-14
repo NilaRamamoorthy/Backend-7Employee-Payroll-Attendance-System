@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>HR Dashboard</h3>
+
+{% if pending_leaves %}
+<div class="alert alert-warning">
+  You have {{ pending_leaves|length }} leave request(s) pending.
+  <a href="{% url 'payroll_app:admin_leave_requests' %}" class="btn btn-sm btn-primary">View</a>
+</div>
+{% else %}
+<div class="alert alert-success">No pending leave requests.</div>
+{% endif %}
+
+<h5>Employees</h5>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Employee</th>
+      <th>Employee ID</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for emp in employees %}
+    <tr>
+      <td>{{ emp.user.get_full_name|default:emp.user.username }}</td>
+      <td>{{ emp.employee_id }}</td>
+      <td>
+        <a href="{% url 'payroll_app:admin_generate_payslips' emp.id %}" class="btn btn-sm btn-primary">Generate Payslip</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">No employees found</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>My Leave Requests</h4>
+<ul class="list-group">
+  {% for l in leaves %}
+    <li class="list-group-item">
+      {{ l.start_date }} → {{ l.end_date }} — {{ l.status }}
+      <div><small>{{ l.reason }}</small></div>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No leaves</li>
+  {% endfor %}
+</ul>
+{% endblock %}

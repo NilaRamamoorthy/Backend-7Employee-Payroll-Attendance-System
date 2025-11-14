@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Apply for Leave</h4>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-success">Apply</button>
+  <a class="btn btn-link" href="{% url 'payroll_app:leave_list' %}">My Leaves</a>
+</form>
+{% endblock %}
